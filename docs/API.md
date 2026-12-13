@@ -11,8 +11,8 @@ Svi odgovori su JSON. Greške imaju oblik: `{ "error": "poruka" }`.
 
 | Metoda | Ruta | Tijelo | Odgovor | Napomena |
 | --- | --- | --- | --- | --- |
-| POST | `/auth/register` | `{ ime, email, lozinka }` | 201 `{ user }` | 409 ako email već postoji (US1) |
-| POST | `/auth/login` | `{ email, lozinka }` | 200 `{ user }` | 401 ako krivi podaci (US2) |
+| POST | `/auth/register` | `{ ime, email, lozinka }` | 201 `{ user }` | 400 ako polja fale ili email nije ispravan; 409 ako email već postoji (US1) |
+| POST | `/auth/login` | `{ email, lozinka }` | 200 `{ user }` | 400 ako polja fale; 401 ako su podaci krivi (US2) |
 | POST | `/auth/logout` | — | 200 `{ ok: true }` | briše sesiju (US2) |
 | GET | `/auth/me` | — | 200 `{ user }` / 401 | trenutno prijavljeni korisnik |
 
