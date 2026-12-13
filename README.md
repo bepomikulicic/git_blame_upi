@@ -16,7 +16,6 @@ Specifikacija API-ja: [docs/API.md](docs/API.md)
 cd server
 cp .env.example .env
 npm install
-npm run seed      # probni podaci (admin, studenti, klubovi)
 npm run dev       # http://localhost:5000
 
 # 2. Klijent (novi terminal)
@@ -24,14 +23,6 @@ cd client
 npm install
 npm run dev       # http://localhost:5173
 ```
-
-Probni računi nakon `npm run seed`:
-
-| Uloga | Email | Lozinka |
-| --- | --- | --- |
-| Admin | admin@upi.hr | admin123 |
-| Student | mihael@upi.hr | lozinka123 |
-| Student | luka@upi.hr | lozinka123 |
 
 ## Testovi
 
