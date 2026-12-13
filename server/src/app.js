@@ -3,6 +3,7 @@ const cors = require('cors');
 const session = require('express-session');
 const MongoStore = require('connect-mongo');
 
+const authRoutes = require('./routes/auth.routes');
 const postsRoutes = require('./routes/posts.routes');
 const interactionsRoutes = require('./routes/interactions.routes');
 
@@ -26,6 +27,7 @@ function createApp({ mongoUri, sessionSecret, clientOrigin }) {
 
   app.use(session(sessionConfig));
 
+  app.use('/api/auth', authRoutes);
   app.use('/api/posts', postsRoutes);
   app.use('/api/posts', interactionsRoutes);
 
