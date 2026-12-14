@@ -13,7 +13,7 @@ Svi odgovori su JSON. Greške imaju oblik: `{ "error": "poruka" }`.
 | --- | --- | --- | --- | --- |
 | POST | `/auth/register` | `{ ime, email, lozinka }` | 201 `{ user }` | 400 ako polja fale ili email nije ispravan; 409 ako email već postoji (US1) |
 | POST | `/auth/login` | `{ email, lozinka }` | 200 `{ user }` | 400 ako polja fale; 401 ako su podaci krivi (US2) |
-| POST | `/auth/logout` | — | 200 `{ ok: true }` | briše sesiju (US2) |
+| POST | `/auth/logout` | — | 200 `{ ok: true }` | briše sesiju (US2); 401 ako nije prijavljen |
 | GET | `/auth/me` | — | 200 `{ user }` / 401 | trenutno prijavljeni korisnik |
 
 `user` oblik: `{ id, ime, email, uloga, opis }` (nikad `lozinkaHash`).
