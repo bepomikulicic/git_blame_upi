@@ -31,7 +31,8 @@ cd server
 npm test
 ```
 
-Testovi koriste in-memory MongoDB, pa ne trebaju lokalnu bazu.
+Testovi koriste in-memory MongoDB, pa ne trebaju lokalnu bazu. Pri **prvom** pokretanju skida se MongoDB binarni paket (oko 500 MB), pa budite online i strpljivi.
+Ako na Windowsu test javi `EACCES: permission denied` za neki port, jednostavno ponovite `npm test` (sustav je zauzeo nasumično odabrani port).
 
 ## Git radni tok
 

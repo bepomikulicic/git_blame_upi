@@ -28,8 +28,9 @@ function createApp({ mongoUri, sessionSecret, clientOrigin }) {
   app.use(session(sessionConfig));
 
   app.use('/api/auth', authRoutes);
-  app.use('/api/posts', postsRoutes);
+  // Interakcije (/:id/comments, /:id/like) moraju biti prije objava jer stub objava hvata sve.
   app.use('/api/posts', interactionsRoutes);
+  app.use('/api/posts', postsRoutes);
 
   app.get('/api/health', (req, res) => res.status(200).json({ ok: true }));
 
