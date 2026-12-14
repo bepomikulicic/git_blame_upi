@@ -1,10 +1,21 @@
+import { Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Home from './pages/Home';
+
 export default function App() {
   return (
-    <main className="container">
-      <div className="card">
-        <h2>Studentska društvena mreža</h2>
-        <p>Skeleton projekta. Stranice dolaze po epicima.</p>
-      </div>
-    </main>
+    <>
+      <Navbar />
+      <main className="container">
+        <Routes>
+          <Route path="/prijava" element={<Login />} />
+          <Route path="/registracija" element={<Register />} />
+          <Route path="/" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+        </Routes>
+      </main>
+    </>
   );
 }
