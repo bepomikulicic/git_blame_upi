@@ -1,4 +1,4 @@
-const { toPostJSON } = require('../src/utils/posts.format');
+const { toPostJSON, toCommentJSON } = require('../src/utils/posts.format');
 
 const objava = {
   _id: 'p1',
@@ -30,5 +30,24 @@ describe('toPostJSON', () => {
 
   test('prenosi zadani broj oznaka', () => {
     expect(toPostJSON(objava, 3).brojOznaka).toBe(3);
+  });
+});
+
+describe('toCommentJSON', () => {
+  const komentar = {
+    _id: 'c1',
+    tekst: 'Dolazim!',
+    autor: objava.autor,
+    objava: 'p1',
+    vrijeme: new Date('2026-12-19'),
+  };
+
+  test('vraća samo dogovorena polja', () => {
+    expect(toCommentJSON(komentar)).toEqual({
+      id: 'c1',
+      tekst: 'Dolazim!',
+      autor: { id: 'u1', ime: 'Mihael' },
+      vrijeme: komentar.vrijeme,
+    });
   });
 });

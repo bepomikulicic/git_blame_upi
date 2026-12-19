@@ -10,10 +10,10 @@ describe('skeleton', () => {
     expect(res.status).toBe(200);
   });
 
-  test('rute epica E2 i E3 su stubovi (501)', async () => {
+  test('objave traže prijavu, a interakcije su još stub', async () => { 
     const posts = await request(app).get('/api/posts');
     const like = await request(app).post('/api/posts/123/like');
-    expect(posts.status).toBe(501);
+    expect(posts.status).toBe(401);
     expect(like.status).toBe(501);
   });
 });
