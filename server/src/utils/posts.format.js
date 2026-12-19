@@ -12,4 +12,10 @@ function toPostJSON(post, brojOznaka = 0) {
     };
 }
 
-module.exports = { toPostJSON };
+// Pretvara komentar (s popunjenim autorom) u oblik za detalj objave.
+function toCommentJSON(komentar) {
+  const { _id: id, tekst, autor, vrijeme } = komentar;
+  return { id, tekst, autor: { id: autor._id, ime: autor.ime }, vrijeme };
+}
+
+module.exports = { toPostJSON, toCommentJSON };
