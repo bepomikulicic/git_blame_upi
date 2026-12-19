@@ -5,6 +5,7 @@ const { registerAndLogin } = require('./helpers');
 const Post = require('../src/models/Post');
 const Club = require('../src/models/Club');
 const Like = require('../src/models/Like');
+const Comment = require('../src/models/Comment');
 
 const app = buildTestApp();
 
@@ -111,6 +112,34 @@ describe('US4 - popis objava', () => {
   test('filtar po nepostojećem klubu vraća 404', async () => {
     const agent = await prijava();
     const res = await agent.get('/api/posts?klub=abc');
+    expect(res.status).toBe(404);
+  });
+});
+
+describe('US4 - detalj objave', () => {
+  test('neprijavljeni dobiva 401', async () => {
+    const res = await request(app).get('/api/posts/abc');
+    expect(res.status).toBe(401);
+  });
+
+  test('vraća objavu i komentare od najstarijeg', async () => {
+    const agent = await prijava();
+    const objava = await novaObjava(agent);
+    const zajednicko = { autor: objava.autor, objava: objava._id };
+    await Comment.create({ ...zajednicko, tekst: 'drugi', vrijeme: new Date('2026-12-10') });
+    await Comment.create({ ...zajednicko, tekst: 'prvi', vrijeme: new Date('2026-12-01') });
+
+    const res = await agent.get(`/api/posts/${objava.id}`);
+
+    expect(res.status).toBe(200);
+    expect(res.body.post.id).toBe(objava.id);
+    expect(res.body.komentari.map((k) => k.tekst)).toEqual(['prvi', 'drugi']);
+    expect(res.body.komentari[0].autor.ime).toBe('Mihael');
+  });
+
+  test.each(['abc', '000000000000000000000000'])('nepostojeća objava "%s" vraća 404', async (id) => {
+    const agent = await prijava();
+    const res = await agent.get(`/api/posts/${id}`);
     expect(res.status).toBe(404);
   });
 });

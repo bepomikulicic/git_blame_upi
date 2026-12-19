@@ -3,9 +3,11 @@ const mongoose = require('mongoose');
 const Post = require('../models/Post');
 const Club = require('../models/Club');
 const Like = require('../models/Like');
+const Comment = require('../models/Comment');
 const { requireAuth } = require('../middleware/auth');
 const { validatePost } = require('../validators/posts.validators');
-const { toPostJSON } = require('../utils/posts.format');
+const { toPostJSON, toCommentJSON } = require('../utils/posts.format');
+
 
 
 const router = express.Router();
@@ -90,9 +92,27 @@ router.get('/', requireAuth, async (req, res, next) => {
   }
 });
 
-// TODO: GET / i GET /:id (sljedeći PR).
-router.use((req, res) => {
-  res.status(501).json({ error: 'Nije implementirano (E2 - objave).' });
+// US4: detalj objave s komentarima, od najstarijeg.
+router.get('/:id', requireAuth, async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const post = mongoose.isValidObjectId(id) && await Post.findById(id).populate(POPUNI);
+    if (!post) {
+      return res.status(404).json({ error: 'Objava ne postoji.' });
+    }
+
+    const komentari = await Comment.find({ objava: id })
+      .sort({ vrijeme: 1 })
+      .populate('autor', 'ime');
+    const brojOznaka = await Like.countDocuments({ objava: id });
+
+    return res.status(200).json({
+      post: toPostJSON(post, brojOznaka),
+      komentari: komentari.map(toCommentJSON),
+    });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 module.exports = router;

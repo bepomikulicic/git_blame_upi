@@ -39,6 +39,10 @@ Sve rute traže prijavu (401): US4 i US7 govore o prijavljenom studentu.
 
 `post` oblik: `{ id, tekst, slika, autor: { id, ime }, klub: { id, naziv }, vrijeme, brojOznaka }`
 
+`comment` oblik: `{ id, tekst, autor: { id, ime }, vrijeme }`. Komentari u detalju idu od najstarijeg.
+
+Nepostojeći ili nevaljan klub (`POST /posts`, `?klub=`) vraća 404.
+
 ## Komentari i sviđanja (E3 — Petar Frane)
 
 | Metoda | Ruta | Tijelo | Odgovor | Napomena |
