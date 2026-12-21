@@ -6,6 +6,7 @@ const MongoStore = require('connect-mongo');
 const authRoutes = require('./routes/auth.routes');
 const postsRoutes = require('./routes/posts.routes');
 const interactionsRoutes = require('./routes/interactions.routes');
+const clubsRoutes = require('./routes/clubs.routes');
 
 function createApp({ mongoUri, sessionSecret, clientOrigin }) {
   const app = express();
@@ -28,6 +29,7 @@ function createApp({ mongoUri, sessionSecret, clientOrigin }) {
   app.use(session(sessionConfig));
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/clubs', clubsRoutes);
   // Interakcije (/:id/comments, /:id/like) moraju biti prije objava jer stub objava hvata sve.
   app.use('/api/posts', interactionsRoutes);
   app.use('/api/posts', postsRoutes);
