@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import api, { errorMessage } from '../api/client';
 import PostCard from '../components/PostCard';
 import NewPostForm from '../components/NewPostForm';
+import ClubChips from '../components/ClubChips';
+
 
 export default function Feed() {
   const [objave, setObjave] = useState([]);
@@ -24,6 +26,7 @@ export default function Feed() {
 
   return (
     <>
+      <ClubChips />
       <h2>Objave</h2>
       <NewPostForm onCreated={handleCreated} />
       {objave.length === 0 && <p>Još nema objava.</p>}
