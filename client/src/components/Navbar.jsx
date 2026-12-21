@@ -16,6 +16,7 @@ export default function Navbar() {
       <div className="nav-links">
         {user ? (
           <>
+            {user.uloga === 'ADMIN' && <Link to="/admin/klubovi">Klubovi (admin)</Link>}
             <span>{user.ime}</span>
             <button onClick={handleLogout}>Odjava</button>
           </>
