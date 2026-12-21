@@ -22,7 +22,7 @@ Svi odgovori su JSON. Greške imaju oblik: `{ "error": "poruka" }`.
 
 | Metoda | Ruta | Tijelo | Odgovor | Napomena |
 | --- | --- | --- | --- | --- |
-| GET | `/clubs` | — | 200 `[club]` | auth obavezan (401), svi klubovi (US7) |
+| GET | `/clubs` | — | 200 `[club]` | auth obavezan (401), svi klubovi po nazivu (US7); `club` oblik: `{ id, naziv }` |
 | POST | `/clubs` | `{ naziv }` | 201 `{ club }` | samo admin, inače 403 (US8) |
 | PUT | `/clubs/:id` | `{ naziv }` | 200 `{ club }` | samo admin, preimenuje (US8); 400 za "Opće", 409 za duplikat naziva |
 | DELETE | `/clubs/:id` | — | 200 `{ ok: true }` | samo admin; 400 ako klub ima objave ili je "Opće" (US8) |
