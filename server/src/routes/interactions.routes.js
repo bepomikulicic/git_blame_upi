@@ -2,6 +2,7 @@ const express = require('express');
 const mongoose = require('mongoose');
 const Post = require('../models/Post');
 const Comment = require('../models/Comment');
+const Like = require('../models/Like');
 const { requireAuth } = require('../middleware/auth');
 const { toCommentJSON } = require('../utils/posts.format');
 
@@ -32,9 +33,29 @@ router.post('/:id/comments', requireAuth, async (req, res, next) => {
   }
 });
 
-// TODO C2: označavanje i povlačenje oznake sviđanja.
-router.all('/:id/like', (req, res) => {
-  return res.status(501).json({ error: 'Nije implementirano (E3 - interakcije).' });
-});
+// US6: jedna oznaka sviđanja po korisniku i objavi.
+async function changeLike(req, res, next) {
+  try {
+    const { id } = req.params;
+    if (!mongoose.isValidObjectId(id) || !(await Post.exists({ _id: id }))) {
+      return res.status(404).json({ error: 'Objava ne postoji.' });
+    }
+
+    const oznaka = { korisnik: req.session.userId, objava: id };
+    if (req.method === 'POST') {
+      await Like.updateOne(oznaka, { $setOnInsert: oznaka }, { upsert: true });
+    } else {
+      await Like.deleteOne(oznaka);
+    }
+
+    const brojOznaka = await Like.countDocuments({ objava: id });
+    return res.status(200).json({ brojOznaka });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+router.post('/:id/like', requireAuth, changeLike);
+router.delete('/:id/like', requireAuth, changeLike);
 
 module.exports = router;
