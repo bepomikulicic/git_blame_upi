@@ -10,10 +10,10 @@ describe('skeleton', () => {
     expect(res.status).toBe(200);
   });
 
-  test('objave traže prijavu, a interakcije su još stub', async () => { 
+  test('objave i oznake sviđanja traže prijavu', async () => {
     const posts = await request(app).get('/api/posts');
     const like = await request(app).post('/api/posts/123/like');
     expect(posts.status).toBe(401);
-    expect(like.status).toBe(501);
+    expect(like.status).toBe(401);
   });
 });
