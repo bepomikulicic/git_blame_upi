@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import api, { errorMessage } from '../api/client';
 import PostCard from '../components/PostCard';
+import CommentForm from '../components/CommentForm';
 
 export default function PostDetail() {
   const { id } = useParams();
@@ -34,6 +35,13 @@ export default function PostDetail() {
             </li>
           ))}
         </ul>
+        <CommentForm
+          key={post.id}
+          postId={post.id}
+          onCreated={(comment) => setData((prev) => ({
+            ...prev, komentari: [...prev.komentari, comment],
+          }))}
+        />
       </div>
     </>
   );
