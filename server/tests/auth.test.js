@@ -127,3 +127,9 @@ describe('US2 - prijava i odjava', () => {
     expect(res.status).toBe(401);
   });
 });
+
+test('neispravan JSON vraća 400, a ne 500', async () => {
+  const res = await request(app).post('/api/auth/login')
+    .set('Content-Type', 'application/json').send('{neispravan');
+  expect(res.status).toBe(400);
+});
