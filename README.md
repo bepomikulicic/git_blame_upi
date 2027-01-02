@@ -24,6 +24,24 @@ npm install
 npm run dev       # http://localhost:5173
 ```
 
+## Probni podaci
+
+Dok server i baza rade, u mapi `server` pokrenite:
+
+```bash
+npm run seed
+```
+
+Skripta stvara klub "Opće" i probne račune. Ništa ne briše, pa se smije pokrenuti više puta.
+
+| Uloga | Email | Lozinka |
+| --- | --- | --- |
+| ADMIN | admin@upi.hr | admin123 |
+| STUDENT | luka@upi.hr | lozinka123 |
+
+Registracijom se dobiva samo uloga STUDENT, pa je seed jedini način da dobijete admin račun.
+Mihael nije u seedu jer u demu sam otvara račun.
+
 ## Testovi
 
 ```bash
