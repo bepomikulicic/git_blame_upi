@@ -92,6 +92,19 @@ describe('US8 - admin upravlja klubovima', () => {
     expect(rename.status).toBe(409);
   });
 
+  test('duplikat se prepoznaje bez obzira na velika i mala slova', async () => {
+    await Club.create({ naziv: Club.DEFAULT_CLUB_NAME });
+    const it = await Club.create({ naziv: 'IT' });
+    const admin = await adminPrijava();
+
+    const itMalim = await admin.post('/api/clubs').send({ naziv: 'it' });
+    const opceMalim = await admin.post('/api/clubs').send({ naziv: 'opće' });
+    const istiKlub = await admin.put(`/api/clubs/${it._id}`).send({ naziv: 'It' });
+    expect(itMalim.status).toBe(409);
+    expect(opceMalim.status).toBe(409);
+    expect(istiKlub.status).toBe(200);
+  });
+
   test('prazan naziv se odbija - 400', async () => {
     const admin = await adminPrijava();
     const klub = await Club.create({ naziv: 'IT' });

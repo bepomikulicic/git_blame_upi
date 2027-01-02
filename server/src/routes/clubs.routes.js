@@ -23,6 +23,11 @@ async function findClub(id) {
   return Club.findById(id);
 }
 
+// Postoji li već klub s tim nazivom, bez obzira na velika i mala slova.
+function nazivZauzet(naziv, osimId = null) {
+  return Club.exists({ naziv, _id: { $ne: osimId } }).collation({ locale: 'hr', strength: 2 });
+}
+
 const jeZadani = (klub) => klub.naziv === Club.DEFAULT_CLUB_NAME;
 
 // US7: prijavljeni student pregledava popis klubova.
@@ -42,7 +47,7 @@ router.post('/', requireAdmin, async (req, res, next) => {
     if (!naziv) {
       return res.status(400).json({ error: 'Naziv kluba je obavezan.' });
     }
-    if (await Club.exists({ naziv })) {
+    if (await nazivZauzet(naziv)) {
       return res.status(409).json({ error: 'Klub s tim nazivom već postoji.' });
     }
 
@@ -68,7 +73,7 @@ router.put('/:id', requireAdmin, async (req, res, next) => {
     if (jeZadani(klub)) {
       return res.status(400).json({ error: `Zadani klub "${Club.DEFAULT_CLUB_NAME}" se ne može preimenovati.` });
     }
-    if (await Club.exists({ naziv, _id: { $ne: klub._id } })) {
+    if (await nazivZauzet(naziv, klub._id)) {
       return res.status(409).json({ error: 'Klub s tim nazivom već postoji.' });
     }
 
