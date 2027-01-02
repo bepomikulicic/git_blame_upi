@@ -23,7 +23,7 @@ Svi odgovori su JSON. Greške imaju oblik: `{ "error": "poruka" }`.
 | Metoda | Ruta | Tijelo | Odgovor | Napomena |
 | --- | --- | --- | --- | --- |
 | GET | `/clubs` | — | 200 `[club]` | auth obavezan (401), svi klubovi po nazivu (US7); `club` oblik: `{ id, naziv }` |
-| POST | `/clubs` | `{ naziv }` | 201 `{ club }` | samo admin, inače 403 (US8) |
+| POST | `/clubs` | `{ naziv }` | 201 `{ club }` | samo admin, inače 403 (US8); 400 za prazan naziv, 409 za duplikat naziva (velika i mala slova se ne razlikuju) |
 | PUT | `/clubs/:id` | `{ naziv }` | 200 `{ club }` | samo admin, preimenuje (US8); 400 za "Opće", 409 za duplikat naziva |
 | DELETE | `/clubs/:id` | — | 200 `{ ok: true }` | samo admin; 400 ako klub ima objave ili je "Opće" (US8) |
 
@@ -53,7 +53,7 @@ Nepostojeći ili nevaljan klub (`POST /posts`, `?klub=`) vraća 404.
 
 ## Statusni kodovi
 
-- `400` — nevaljan unos (npr. prazan tekst)
+- `400` — nevaljan unos (npr. prazan tekst ili neispravan JSON)
 - `401` — nije prijavljen
 - `403` — prijavljen, ali nema ovlasti (nije admin)
 - `404` — resurs ne postoji (ili nevaljan id)

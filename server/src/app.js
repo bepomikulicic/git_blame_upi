@@ -38,8 +38,11 @@ function createApp({ mongoUri, sessionSecret, clientOrigin }) {
 
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, next) => {
+    if (err.type === 'entity.parse.failed') {
+      return res.status(400).json({ error: 'Tijelo zahtjeva nije ispravan JSON.' });
+    }
     console.error(err);
-    res.status(500).json({ error: 'Greška na serveru.' });
+    return res.status(500).json({ error: 'Greška na serveru.' });
   });
 
   return app;

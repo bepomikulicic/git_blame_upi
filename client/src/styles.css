@@ -12,6 +12,7 @@ input, textarea, select { padding: 8px; border: 1px solid #cbd2d9; border-radius
 textarea { min-height: 80px; resize: vertical; }
 button { padding: 8px 14px; border: 0; border-radius: 4px; background: #2563eb; color: #fff; cursor: pointer; margin-right: 6px; }
 button:hover { background: #1d4ed8; }
+button:disabled { background: #9ca3af; cursor: not-allowed; }
 .error { color: #b91c1c; margin: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips a { padding: 4px 10px; background: #e5e7eb; border-radius: 12px; text-decoration: none; color: inherit; font-size: 14px; }

@@ -25,7 +25,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(async () => {
-    await api.post('/auth/logout');
+    try {
+      await api.post('/auth/logout');
+    } catch (err) {
+      // 401 znači da je sesija već istekla, pa je korisnik ionako odjavljen.
+      if (err.response?.status !== 401) throw err;
+    }
     setUser(null);
   }, []);
 
